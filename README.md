@@ -74,13 +74,13 @@ Run commands from the repository root. The `--root_dir` argument is the parent d
 **Office-Home (ResNet-50):**
 
 ```bash
-python demo.py --net resnet --root_dir ./data --dataset office_home --num_class 65 --source Art Clipart Product --target Real_World --gpu 0 --seed 0
+python demo.py --net resnet --root_dir ./data --data office_home --num_class 65 --source Art Clipart Product --target Real_World --gpu 0 --seed 0
 ```
 
 **Office-Home (ResNet-18):**
 
 ```bash
-python demo.py --net resnet18 --root_dir ./data --dataset office_home --num_class 65 --source Art Clipart Product --target Real_World --gpu 0 --seed 0
+python demo.py --net resnet18 --root_dir ./data --data office_home --num_class 65 --source Art Clipart Product --target Real_World --gpu 0 --seed 0
 ```
 
 ## Main code files
