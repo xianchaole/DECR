@@ -83,22 +83,6 @@ python demo.py --net resnet --root_dir ./data --dataset office_home --num_class 
 python demo.py --net resnet18 --root_dir ./data --dataset office_home --num_class 65 --source Art Clipart Product --target Real_World --gpu 0 --seed 0
 ```
 
-**Office-31 example:**
-
-```bash
-python demo.py --net resnet --root_dir ./data --dataset office31 --num_class 31 --source amazon dslr --target webcam --gpu 0 --seed 0
-```
-
-**PACS example:**
-
-```bash
-python demo.py --net resnet --root_dir ./data --dataset PACS --num_class 7 --source art_painting cartoon photo --target sketch --gpu 0 --seed 0
-```
-
-To use a different transfer task, set `--source` to the source domains and `--target` to the held-out target domain. The supported backbone values are `resnet` (ResNet-50) and `resnet18` (ResNet-18).
-
-Run `python demo.py --help` to see all command-line options. Important options include `--batch_size`, `--lr`, `--epochs`, `--steps`, `--seed`, `--use_edl`, and `--use_mi`.
-
 ## Main code files
 
 The following files are part of the execution path used by `demo.py`:
