@@ -11,7 +11,7 @@ DECR is designed for multi-source unsupervised domain adaptation (MS-UDA). It co
 - NVIDIA GPU and a compatible NVIDIA driver
 - PyTorch and Torchvision versions specified in `requirements.txt`
 
-For an NVIDIA RTX 5090, use a Blackwell-compatible PyTorch build. The accompanying `requirements.txt` specifies PyTorch 2.7.1 with CUDA 12.8. Install a compatible NVIDIA Linux driver separately. The software versions are a recommended configuration; a complete end-to-end run on every hardware/software combination has not been verified.
+For an NVIDIA RTX 5090, use a Blackwell-compatible PyTorch build. The accompanying `requirements.txt` specifies PyTorch 2.7.1 with CUDA 12.8. Install a compatible NVIDIA Linux driver separately. 
 
 ## Installation
 
