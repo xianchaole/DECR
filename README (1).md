@@ -30,11 +30,11 @@ python -m pip check
 
 DECR uses the following domain adaptation benchmarks:
 
-| Dataset | Number of classes | Domains |
-|---|---:|---|
-| Office-31 | 31 | amazon, dslr, webcam |
-| Office-Home | 65 | Art, Clipart, Product, Real_World |
-| PACS | 7 | art_painting, cartoon, photo, sketch |
+| Dataset | Classes | Domains | Original source |
+| --- | ---: | --- | --- |
+| Office-31 | 31 | amazon, dslr, webcam | [Dataset website](https://www.cc.gatech.edu/~judy/domainadapt/) |
+| Office-Home | 65 | Art, Clipart, Product, Real_World | [Dataset website](https://www.hemanthdv.org/officeHomeDataset.html) |
+| PACS | 7 | art_painting, cartoon, photo, sketch | [Dataset website](https://www.cs.toronto.edu/~davidj/projects/pacs/) |
 
 Download the datasets from their original sources. This repository does not redistribute the image files. Organize each dataset with its image folders and a `list/` directory containing one text file per domain:
 
