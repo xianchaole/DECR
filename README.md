@@ -16,8 +16,6 @@ For an NVIDIA RTX 5090, use a Blackwell-compatible PyTorch build. The accompanyi
 ## Installation
 
 ```bash
-git clone https://github.com/xianchaole/DECR.git
-cd DECR
 
 conda create -n decr python=3.10 -y
 conda activate decr
