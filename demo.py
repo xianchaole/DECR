@@ -21,6 +21,7 @@ def str_to_bool(value):
         return False
     raise argparse.ArgumentTypeError('Expected a boolean value')
 
+# Configure the experiment and optional loss components.
 parser = argparse.ArgumentParser()
 parser.add_argument('--root_dir', type=str, default='./data',
                     help='root dir of the dataset')
@@ -73,8 +74,7 @@ parser.add_argument('--use_edl', type=str_to_bool, default=True,
                     help='use Evidential Deep Learning loss (default: True)')
 
 parser.add_argument('--use_mi', type=str_to_bool, default=True,
-                    help='use Mutual Information loss for domain alignment (default: True). '
-                         'When enabled, MI loss with fixed weight 0.5 will be used.')
+                    help='use Mutual Information loss for domain alignment (default: True). ')
 
 args = parser.parse_args()
 
@@ -83,6 +83,7 @@ gl._init()
 gl.set_value('DEVICE', DEVICE)
 bottleneck_dim = 1024
 
+# Set random seeds and deterministic cuDNN options.
 seed = args.seed
 torch.manual_seed(seed)
 random.seed(seed)
@@ -124,6 +125,7 @@ if __name__ == '__main__':
         gl.set_value('logger', logger)
         gl.set_value('writer', writer)
 
+        # Prepare source and target data loaders for pretraining.
         dataloaders = {}
         select_class_num = args.batch_size // 2
         while select_class_num > args.num_class:
@@ -158,10 +160,11 @@ if __name__ == '__main__':
 
         logger.info(f"Using MI: {args.use_mi}")
         if args.use_mi:
-            logger.info(f"MI weight: 0.5 (fixed)")
+            logger.info(f"MI weight: 0.5")
 
         logger.info(f"Learning rate: {args.lr}")
 
+        # Initialize the model and optimizer before training.
         model = MODEL_Enhanced(
             args.net,
             args.num_class,
