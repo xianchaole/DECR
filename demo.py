@@ -42,7 +42,7 @@ parser.add_argument('--lr_mult', type=float, nargs=4, default=[0.1, 0.1, 1, 1],
                     help='lr_mult (default: [0.1, 0.1, 1, 1])')
 parser.add_argument('--epochs', type=int, default=200,
                     help='number of epochs to train (default: 200)')
-parser.add_argument('--steps', type=int, default=50000,
+parser.add_argument('--steps', type=int, default=20000,
                     help='number of steps to train (default: 50000)')
 parser.add_argument('--save_steps', type=int, default=1000,
                     help='number of steps to record and save model (default: 1000)')
@@ -50,7 +50,7 @@ parser.add_argument('--update_steps', type=int, default=1000,
                     help='number of steps to update pseudo labels (default: 2000)')
 parser.add_argument('--start_train', type=int, default=2000,
                     help='number of steps to start train (default: 2000)')
-parser.add_argument('--lambd_step', type=int, default=25000,
+parser.add_argument('--lambd_step', type=int, default=20000,
                     help='number of steps to cal lambd (the training progress linearly changing from 0 to 1)')
 parser.add_argument('--num_class', type=int, default=7,
                     help='number of class')
