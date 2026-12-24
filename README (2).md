@@ -6,7 +6,7 @@ DECR is designed for multi-source unsupervised domain adaptation (MS-UDA). It co
 
 ## Requirements
 
-- Ubuntu 24.04 (recommended environment; not independently verified)
+- Ubuntu 24.04 (recommended environment)
 - Python 3.10
 - NVIDIA GPU and a compatible NVIDIA driver
 - PyTorch and Torchvision versions specified in `requirements.txt`
