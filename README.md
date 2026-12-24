@@ -116,7 +116,7 @@ python demo.py --root_dir ./data --dataset PACS --num_class 7 --source art_paint
 
 For other transfer tasks, select one target domain and use the remaining domains as sources. Set `--num_class` explicitly for each dataset. The `resnet` option selects ResNet-50 and `resnet18` selects ResNet-18. Pretrained torchvision weights may require internet access on the first run.
 
-The script defaults to a batch size of 16, learning rate of 0.005, 20,000 maximum training steps, 200 maximum epochs, a 2,000-step pretraining period, and pseudo-label updates and evaluation every 1,000 steps. These are code defaults, not a guarantee that they match every experiment in the manuscript. Use the actual experimental settings and seeds for reproduction. The `--use_edl` and `--use_mi` options enable or disable the respective loss components. The main training routine performs evaluation and saves improved checkpoints; no separate evaluation command is required for this workflow.
+The script defaults to a batch size of 16, learning rate of 0.005, 20,000 maximum training steps, 200 maximum epochs, a 2,000-step pretraining period, and pseudo-label updates and evaluation every 1,000 steps. These are code defaults. The main training routine performs evaluation and saves improved checkpoints; no separate evaluation command is required for this workflow.
 
 ## Methodology
 
