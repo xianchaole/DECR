@@ -14,8 +14,7 @@ The implementation includes dataset loading, class-aware sampling, model constru
 
 **Code repository:** <https://github.com/xianchaole/DECR>
 
-This README describes the accompanying source-code release. Unless otherwise stated, parameter values are defaults read from the implementation, not independently verified settings for every result in the manuscript. The original experimental image lists, training logs, and hardware/software records are needed to reproduce the reported numerical results exactly.
-
+This README describes the accompanying source-code release. 
 ### Main features
 
 - Shared ImageNet-pretrained ResNet-18 or ResNet-50 feature extractor.
