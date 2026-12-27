@@ -64,7 +64,7 @@ parser.add_argument('--momentum', type=float, default=0.9,
                     help='MOMENTUM of SGD (default: 0.9)')
 parser.add_argument('--decay', type=float, default=0.0005,
                     help='DECAY of SGD (default: 0.0005)')
-parser.add_argument("--batch_size", default=16, type=int, help="batch size")
+parser.add_argument("--batch_size", default=64, type=int, help="batch size")
 parser.add_argument('--seed', type=int, default=0,
                     help='seed')
 
