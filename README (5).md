@@ -53,7 +53,7 @@ DECR/
     └── train_UDA.py              # Main training and evaluation workflow
 ```
 
-The original archive may extract as `DECR-main/` rather than `DECR/`. Run the commands below from the directory containing `demo.py`.
+Run the commands below from the directory containing `demo.py`.
 
 The `logs/`, `runs/`, and `save/` directories are created automatically when an experiment starts. Benchmark images, domain list files, and trained checkpoints are not included in the supplied source archive.
 
