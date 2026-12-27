@@ -485,7 +485,7 @@ Run `python demo.py --help` to display the available options. The table below us
 | `--num_class`    | `7`                   | Number of classes; set explicitly for each dataset                |
 | `--net`          | `resnet`              | `resnet` = ResNet-50; `resnet18` = ResNet-18                      |
 | `--gpu`          | `0`                   | Logical CUDA device index                                         |
-| `--batch_size`   | `16`                  | Nominal batch size for each domain loader                         |
+| `--batch_size`   | `64`                  | Nominal batch size for each domain loader                         |
 | `--lr`           | `0.005`               | Base learning rate                                                |
 | `--lr_mult`      | `0.1 0.1 1 1`         | Four parameter-group learning-rate multipliers                    |
 | `--momentum`     | `0.9`                 | SGD momentum                                                      |
@@ -655,7 +655,7 @@ python demo.py --root_dir ./data --dataset office_home --num_class 65 --source A
 
 With EDL disabled, the prediction function returns softmax probabilities and zero uncertainty when uncertainty is requested. Consequently, the uncertainty filter accepts all target predictions, although class grouping and collapse handling still apply. 
 
-These switches do not independently remove the hypernetwork, replace the dynamic classifier with the static head, or disable only the uncertainty threshold. Such experiments would require additional code changes. Do not describe them as implemented CLI ablations unless the corresponding code is supplied.
+These switches do not independently remove the hypernetwork, replace the dynamic classifier with the static head, or disable only the uncertainty threshold. 
 
 Archive each run's output directories before launching another configuration with the same source, target, and seed. Some output filenames do not encode the EDL flag or backbone, so ablation runs can share or overwrite files.
 
@@ -680,7 +680,7 @@ The image loader opens each image in RGB format. All active transforms use Image
 
 The last row reflects the current `load_data_for_test()` implementation: it passes the `train` transform even though a center-crop `test` transform is defined. This means evaluation and pseudo-label refresh can vary with the random image transformations. Preserve or explicitly document any change to this behavior when comparing results.
 
-`LabelSampler` initially selects `batch_size // 2` classes, halving the count until it is no larger than the configured class count. `BatchSampler` draws approximately equal numbers of examples from those classes. With the default batch size of 16, eight classes are selected for Office-31 and Office-Home, and four for PACS.
+`LabelSampler` initially selects `batch_size // 2` classes, halving the count until it is no larger than the configured class count. `BatchSampler` draws approximately equal numbers of examples from those classes. With the default batch size of 64, eight classes are selected for Office-31 and Office-Home, and four for PACS.
 
 The batch size is per domain rather than the total concatenated source batch size. The nominal combined source batch contains `M × batch_size` images; the actual number may vary when classes have insufficient samples. During adaptation, target sampling uses accepted pseudo-label groups. Fallback sampling helps form batches when selected classes contain too few samples.
 
@@ -753,7 +753,7 @@ The main loop is implemented in `utils/train_UDA.py`.
 
 **Pretraining.** The model is optimized using the source classification objective. The target loader is initialized with shuffled target images and center-crop preprocessing. When MI is enabled, its forward computation may already occur, but the MI term is not included in the outer loss during the pretraining period.
 
-**Transition.** After `start_train` completed updates (2,000 by default), the program rebuilds the source and target loaders for class-aware adaptation. With the default configuration, the first target pseudo-label refresh occurs at the same step. If changing these intervals, choose compatible values so that pseudo-label groups are initialized when adaptation begins.
+**Transition.** After `start_train` completed updates, the program rebuilds the source and target loaders for class-aware adaptation. With the default configuration, the first target pseudo-label refresh occurs at the same step. If changing these intervals, choose compatible values so that pseudo-label groups are initialized when adaptation begins.
 
 **Adaptation.** The training routine periodically refreshes pseudo-labels and incorporates the MI term. The default MI base weight is 0.5, multiplied by a sigmoid ramp.
 
@@ -814,7 +814,7 @@ The reported target accuracy is overall sample-level accuracy, not mean per-clas
 
 The current code compares each target evaluation accuracy against the best accuracy observed so far. When accuracy strictly improves, it saves the model state dictionary and resets the early-stopping counter. Otherwise, it increments the counter. Training stops when the counter exceeds `patience` (default 10), or when the outer epoch loop ends.
 
-**Protocol note:** target ground-truth labels are used to compute evaluation accuracy and pseudo-label diagnostic accuracy. They also influence best-checkpoint selection and early stopping through target accuracy. Thus, although target class labels are not used in the classification or MI training losses, the current checkpoint-selection procedure is not target-label-free. If the manuscript claims strictly target-label-free model selection, verify the original experimental procedure and reconcile it with the code before reporting reproduction results.
+**Protocol note:** target ground-truth labels are used to compute evaluation accuracy and pseudo-label diagnostic accuracy. They also influence best-checkpoint selection and early stopping through target accuracy. Thus, although target class labels are not used in the classification or MI training losses, the current checkpoint-selection procedure is not target-label-free. 
 
 The `--steps` value is displayed in the progress logs but is not enforced as a maximum number of updates by the current training loop. `--early` and `--save_check` are parsed but do not disable their respective branches.
 
