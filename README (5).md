@@ -35,7 +35,7 @@ DECR/
 ├── requirements.txt
 ├── demo.py                       # Experiment entry point and CLI
 ├── data/
-│   └── office_home               # Placeholder file, not an image directory
+│   └── office_home               # image directory
 ├── loader/
 │   ├── data_list.py              # Image lists and pseudo-label management
 │   ├── data_loader.py            # Data loaders and image transformations
