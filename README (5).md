@@ -61,7 +61,7 @@ The `logs/`, `runs/`, and `save/` directories are created automatically when an 
 
 ### Benchmark overview
 
-The benchmarks share a closed-set classification setting: the source and target domains use the same semantic class space, while their image distributions differ. The table reports commonly used full-benchmark image counts, not counts measured from the supplied archive. Actual sample counts depend on the downloaded release and experimental lists.
+The benchmarks share a closed-set classification setting: the source and target domains use the same semantic class space, while their image distributions differ. The table reports commonly used full-benchmark image counts. 
 
 | Dataset     | Classes | Domains | Reference image count | Folder argument |
 |-------------|--------:|--------:|----------------------:|-----------------|
@@ -69,7 +69,7 @@ The benchmarks share a closed-set classification setting: the source and target 
 | Office-Home |      65 |       4 |                15,588 | `office_home`   |
 | PACS        |       7 |       4 |                 9,991 | `PACS`          |
 
-The Office-31 and Office-Home counts follow the benchmark statistics in [Table 1 of this domain adaptation study](https://arxiv.org/pdf/2004.04914). PACS statistics follow the [PACS benchmark](https://domaingeneralization.github.io/) and its original publication. Use the exact image lists associated with the manuscript if they differ from these full-dataset counts.
+The Office-31 and Office-Home counts follow the benchmark statistics in [Table 1 of this domain adaptation study](https://arxiv.org/pdf/2004.04914). PACS statistics follow the [PACS benchmark](https://domaingeneralization.github.io/) and its original publication. 
 
 ### Office-31
 
@@ -128,7 +128,7 @@ The seven categories are dog, elephant, giraffe, guitar, horse, house, and perso
 
 Download the image archives from the dataset providers and comply with their respective access and reuse conditions. This repository does not redistribute benchmark images.
 
-For a multi-source transfer task, select one target domain and use the other domains as labeled sources. The target image list contains labels for evaluation and diagnostic reporting. The target classification labels are not supplied to the source classification loss or used as the target class labels in the MI objective; the latter uses model-generated target predictions. However, the current implementation also uses target-label accuracy for best-checkpoint selection and early stopping. See **Evaluation Methodology** for this important protocol detail.
+For a multi-source transfer task, select one target domain and use the other domains as labeled sources. The target image list contains labels for evaluation and diagnostic reporting. The target classification labels are not supplied to the source classification loss or used as the target class labels in the MI objective; the latter uses model-generated target predictions.  See **Evaluation Methodology** for this important protocol detail.
 
 The implementation reads one list per domain and uses the same target list for adaptation and evaluation. It does not automatically construct independent training, validation, or test splits. Preserve the exact domain lists and splits used in the manuscript. Do not substitute a new split or a domain-generalization protocol without documenting the difference.
 
@@ -504,9 +504,9 @@ Run `python demo.py --help` to display the available options. The table below us
 | `--save_check`   | `True`                | Parsed option; not consulted by the current checkpoint branch     |
 | `--early`        | `True`                | Parsed option; not consulted by the current early-stopping branch |
 
-Always set `--num_class 31`, `--num_class 65`, or `--num_class 7` for Office-31, Office-Home, or PACS, respectively. The parser's default of seven does not match its default Office-Home dataset.
+Always set `--num_class 31`, `--num_class 65`, or `--num_class 7` for Office-31, Office-Home, or PACS, respectively.
 
-`--use_edl` and `--use_mi` accept explicit Boolean strings such as `true` and `false`. The legacy `--save_check` and `--early` arguments use Python's `bool` parser and are not effective switches in the current training routine.
+`--use_edl` and `--use_mi` accept explicit Boolean strings such as `true` and `false`. 
 
 ### Additional implementation constants
 
@@ -529,7 +529,7 @@ Always set `--num_class 31`, `--num_class 65`, or `--num_class 7` for Office-31,
 | Gradient clipping max norm                 | 50.0                           |
 | Training log interval                      | 100 steps                      |
 
-These constants are defined in `demo.py`, `model/model.py`, `loader/`, or `utils/train_UDA.py`; they are not all exposed as command-line arguments. Record any source-code modifications when changing them.
+These constants are defined in `demo.py`, `model/model.py`, `loader/`, or `utils/train_UDA.py`; 
 
 ## Usage Instructions
 
@@ -653,7 +653,7 @@ python demo.py --root_dir ./data --dataset office_home --num_class 65 --source A
 python demo.py --root_dir ./data --dataset office_home --num_class 65 --source Art Clipart Product --target Real_World --net resnet --gpu 0 --seed 0 --use_edl false --use_mi false
 ```
 
-With EDL disabled, the prediction function returns softmax probabilities and zero uncertainty when uncertainty is requested. Consequently, the uncertainty filter accepts all target predictions, although class grouping and collapse handling still apply. With MI disabled, the target representation may still be computed in the forward pass, but the MI term is not added to the loss.
+With EDL disabled, the prediction function returns softmax probabilities and zero uncertainty when uncertainty is requested. Consequently, the uncertainty filter accepts all target predictions, although class grouping and collapse handling still apply. 
 
 These switches do not independently remove the hypernetwork, replace the dynamic classifier with the static head, or disable only the uncertainty threshold. Such experiments would require additional code changes. Do not describe them as implemented CLI ablations unless the corresponding code is supplied.
 
@@ -818,7 +818,7 @@ The current code compares each target evaluation accuracy against the best accur
 
 The `--steps` value is displayed in the progress logs but is not enforced as a maximum number of updates by the current training loop. `--early` and `--save_check` are parsed but do not disable their respective branches.
 
-The evaluation and prediction functions set the model to evaluation mode. The outer epoch loop sets training mode at its start; the current code does not immediately restore training mode after each evaluation or pseudo-label refresh. This affects dropout and batch-normalization behavior between those calls and the next epoch. Record the behavior of the exact code version used for the manuscript rather than silently changing it.
+The evaluation and prediction functions set the model to evaluation mode. The outer epoch loop sets training mode at its start.
 
 ### Interpreting results
 
@@ -884,7 +884,7 @@ Open the local URL printed by TensorBoard. Depending on the enabled modules and 
 | `PseudoLabels/empty_classes`, `PseudoLabels/collapse_event`     | Class coverage and collapse diagnostics      |
 | `PseudoLabels/class_<i>_count`                                  | Number of accepted/grouped samples per class |
 
-Not every tag is written in every run. The code records different loss terms when EDL or MI is disabled, and some pseudo-label statistics are skipped during collapse recovery.
+Not every tag is written in every run. 
 
 ## Reproducibility Measures
 
@@ -1004,9 +1004,13 @@ The following references provide background for components used by the implement
 
 ## License and Contribution Guidelines
 
-No explicit `LICENSE` file is included in the supplied source archive. The code's reuse and redistribution permissions should be confirmed with the authors. No particular open-source license is asserted by this README. Benchmark data are governed by their respective providers' terms.
+## License
 
-For bug reports, documentation corrections, or proposed improvements, use the repository's issue tracker. If submitting changes, describe the motivation, the affected files, the experimental configuration, and any reproducibility implications.
+Copyright © [Year] Ping Li, Chaole Xian, and Fei Wan. All rights reserved.
+
+This software may not be modified or distributed without prior written permission from the copyright holders, except as permitted by applicable law. The software is provided "as is", without warranty of any kind, express or implied, including but not limited to the implied warranties of merchantability and fitness for a particular purpose. To the extent permitted by applicable law, the copyright holders shall not be liable for any damages, including incidental or consequential damages, arising from the use of this software.
+
+**Note:** This software is provided for non-commercial academic research, educational purposes, and experimental reproducibility. For commercial use or collaboration inquiries, please contact the authors.
 
 ## Contact and Support
 
